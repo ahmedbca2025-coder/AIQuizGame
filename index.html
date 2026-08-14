@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TYPE MASTER — Typing Speed Game</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-theme="dark">
+
+<!-- ============ HOME SCREEN ============ -->
+<section id="screen-home" class="screen active">
+  <div class="bg-grid" aria-hidden="true"></div>
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-mark">&gt;_</span>
+      <span class="brand-name">TYPE MASTER</span>
+    </div>
+    <div class="topbar-actions">
+      <button id="btn-theme" class="icon-btn" aria-label="Toggle theme" title="Toggle theme">🌙</button>
+      <button id="btn-sound" class="icon-btn" aria-label="Toggle sound" title="Toggle sound">🔊</button>
+      <button id="btn-settings" class="icon-btn" aria-label="Open settings" title="Settings">⚙️</button>
+    </div>
+  </header>
+
+  <main class="home-hero">
+    <p class="eyebrow">// press any key to begin</p>
+    <h1 class="hero-title">TYPE<span class="accent">MASTER</span></h1>
+    <p class="hero-sub">Test &amp; Improve Your Typing Speed</p>
+
+    <div class="keyboard-visual" id="hero-keyboard" aria-hidden="true"></div>
+
+    <button id="btn-start" class="btn-primary btn-glow">Start Typing</button>
+
+    <p class="hero-blurb">Race the clock, chase accuracy, and beat your personal best. Choose a mode below, or jump straight in with the last settings you used.</p>
+
+    <div class="home-stats">
+      <div class="home-stat">
+        <span class="home-stat-label">Best WPM</span>
+        <span class="home-stat-value" id="home-best-wpm">0</span>
+      </div>
+      <div class="home-stat">
+        <span class="home-stat-label">Best Accuracy</span>
+        <span class="home-stat-value" id="home-best-acc">0%</span>
+      </div>
+      <div class="home-stat">
+        <span class="home-stat-label">Games Played</span>
+        <span class="home-stat-value" id="home-games-played">0</span>
+      </div>
+    </div>
+  </main>
+
+  <!-- Mode Select -->
+  <section class="mode-select" aria-label="Choose a game mode">
+    <h2 class="section-title">Select Mode</h2>
+    <div class="mode-grid">
+      <button class="mode-card active" data-mode="time">
+        <span class="mode-icon">⏱</span>
+        <span class="mode-name">Time Challenge</span>
+        <span class="mode-desc">Type as much as you can before time runs out</span>
+      </button>
+      <button class="mode-card" data-mode="words">
+        <span class="mode-icon">🔤</span>
+        <span class="mode-name">Word Challenge</span>
+        <span class="mode-desc">Finish a fixed number of words as fast as possible</span>
+      </button>
+      <button class="mode-card" data-mode="practice">
+        <span class="mode-icon">🧘</span>
+        <span class="mode-name">Practice</span>
+        <span class="mode-desc">Unlimited, no pressure, live feedback</span>
+      </button>
+      <button class="mode-card" data-mode="race">
+        <span class="mode-icon">🏁</span>
+        <span class="mode-name">Race a Friend</span>
+        <span class="mode-desc">Same device, same passage — see who's faster</span>
+      </button>
+    </div>
+
+    <div class="option-row" id="row-time-options">
+      <span class="option-label">Duration</span>
+      <div class="chip-group" data-group="duration">
+        <button class="chip" data-value="15">15s</button>
+        <button class="chip active" data-value="30">30s</button>
+        <button class="chip" data-value="60">60s</button>
+        <button class="chip" data-value="120">120s</button>
+      </div>
+    </div>
+
+    <div class="option-row" id="row-word-options" hidden>
+      <span class="option-label">Word Count</span>
+      <div class="chip-group" data-group="wordcount">
+        <button class="chip active" data-value="25">25</button>
+        <button class="chip" data-value="50">50</button>
+        <button class="chip" data-value="100">100</button>
+      </div>
+    </div>
+
+    <div class="option-row">
+      <span class="option-label">Difficulty</span>
+      <div class="chip-group" data-group="difficulty">
+        <button class="chip active" data-value="easy">Easy</button>
+        <button class="chip" data-value="medium">Medium</button>
+        <button class="chip" data-value="hard">Hard</button>
+        <button class="chip" data-value="expert">Expert</button>
+      </div>
+    </div>
+
+    <div class="option-row">
+      <span class="option-label">Category</span>
+      <div class="chip-group" data-group="category">
+        <button class="chip active" data-value="general">General</button>
+        <button class="chip" data-value="technology">Technology</button>
+        <button class="chip" data-value="business">Business</button>
+        <button class="chip" data-value="education">Education</button>
+        <button class="chip" data-value="science">Science</button>
+        <button class="chip" data-value="nature">Nature</button>
+        <button class="chip" data-value="motivation">Motivation</button>
+        <button class="chip" data-value="programming">Programming</button>
+        <button class="chip" data-value="french">Français</button>
+        <button class="chip" data-value="spanish">Español</button>
+        <button class="chip" data-value="random">Random</button>
+      </div>
+    </div>
+  </section>
+
+  <footer class="home-footer">
+    <button id="btn-leaderboard" class="link-btn">🏆 View Leaderboard</button>
+    <span class="footer-dot">·</span>
+    <button id="btn-history" class="link-btn">📈 Stats History</button>
+  </footer>
+</section>
+
+<!-- ============ GAME SCREEN ============ -->
+<section id="screen-game" class="screen">
+  <div class="bg-grid" aria-hidden="true"></div>
+  <header class="game-topbar">
+    <button id="btn-quit" class="icon-btn" aria-label="Quit to home">←</button>
+    <div class="game-timer-wrap">
+      <div class="game-timer" id="game-timer">30</div>
+      <div class="progress-track"><div class="progress-fill" id="progress-fill"></div></div>
+    </div>
+    <button id="btn-pause" class="icon-btn" aria-label="Pause">⏸</button>
+  </header>
+
+  <div class="stats-cards" role="group" aria-label="Live statistics">
+    <div class="stat-card">
+      <span class="stat-value" id="stat-wpm">0</span>
+      <span class="stat-label">WPM</span>
+    </div>
+    <div class="stat-card">
+      <span class="stat-value" id="stat-accuracy">100%</span>
+      <span class="stat-label">Accuracy</span>
+    </div>
+    <div class="stat-card">
+      <span class="stat-value" id="stat-cpm">0</span>
+      <span class="stat-label">CPM</span>
+    </div>
+    <div class="stat-card">
+      <span class="stat-value" id="stat-errors">0</span>
+      <span class="stat-label">Errors</span>
+    </div>
+    <div class="stat-card">
+      <span class="stat-value" id="stat-score">0</span>
+      <span class="stat-label">Score</span>
+    </div>
+  </div>
+
+  <div class="wpm-graph-wrap" id="wpm-graph-wrap" hidden>
+    <svg id="wpm-graph" viewBox="0 0 300 60" preserveAspectRatio="none" aria-label="Live WPM over time">
+      <polyline id="wpm-graph-line" points="" fill="none"></polyline>
+    </svg>
+    <span class="wpm-graph-label">Live WPM</span>
+  </div>
+
+  <div class="streak-banner" id="streak-banner" aria-live="polite"></div>
+
+  <main class="typing-area">
+    <div class="text-display" id="text-display" tabindex="-1" aria-label="Text to type"></div>
+    <label for="typing-input" class="sr-only">Typing input</label>
+    <textarea id="typing-input" class="typing-input" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" aria-describedby="text-display" placeholder="Start typing here…"></textarea>
+    <p class="hint-text">Copy / paste is disabled during the test — every keystroke counts.</p>
+  </main>
+
+  <div class="virtual-keyboard-wrap">
+    <button id="btn-toggle-kb" class="link-btn">⌨️ Show Keyboard: <span id="kb-toggle-state">ON</span></button>
+    <div class="virtual-keyboard" id="virtual-keyboard" aria-hidden="true"></div>
+  </div>
+
+  <!-- Pause Overlay -->
+  <div class="overlay" id="overlay-pause" hidden>
+    <div class="overlay-card">
+      <h2>Paused</h2>
+      <p>Take a breath. Your progress is saved.</p>
+      <div class="overlay-actions">
+        <button id="btn-resume" class="btn-primary">Resume</button>
+        <button id="btn-restart-pause" class="btn-secondary">Restart</button>
+        <button id="btn-quit-pause" class="btn-ghost">Quit</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ RESULTS SCREEN ============ -->
+<section id="screen-results" class="screen">
+  <div class="bg-grid" aria-hidden="true"></div>
+  <main class="results-main">
+    <div class="pb-banner" id="pb-banner" hidden>🏆 NEW PERSONAL BEST!</div>
+    <h2 class="section-title">Session Complete</h2>
+    <p class="performance-rating" id="performance-rating">Good</p>
+
+    <div class="results-grid">
+      <div class="result-tile primary">
+        <span class="result-value" id="res-wpm">0</span>
+        <span class="result-label">WPM</span>
+      </div>
+      <div class="result-tile primary">
+        <span class="result-value" id="res-accuracy">0%</span>
+        <span class="result-label">Accuracy</span>
+      </div>
+      <div class="result-tile">
+        <span class="result-value" id="res-cpm">0</span>
+        <span class="result-label">CPM</span>
+      </div>
+      <div class="result-tile">
+        <span class="result-value" id="res-score">0</span>
+        <span class="result-label">Score</span>
+      </div>
+      <div class="result-tile">
+        <span class="result-value" id="res-correct">0</span>
+        <span class="result-label">Correct Chars</span>
+      </div>
+      <div class="result-tile">
+        <span class="result-value" id="res-incorrect">0</span>
+        <span class="result-label">Incorrect Chars</span>
+      </div>
+      <div class="result-tile">
+        <span class="result-value" id="res-errors">0</span>
+        <span class="result-label">Errors</span>
+      </div>
+      <div class="result-tile">
+        <span class="result-value" id="res-time">0s</span>
+        <span class="result-label">Time</span>
+      </div>
+      <div class="result-tile">
+        <span class="result-value" id="res-difficulty">Easy</span>
+        <span class="result-label">Difficulty</span>
+      </div>
+    </div>
+
+    <div class="leaderboard-entry" id="leaderboard-entry">
+      <label for="player-name">Save score to leaderboard</label>
+      <div class="entry-row">
+        <input type="text" id="player-name" maxlength="16" placeholder="Your name">
+        <button id="btn-save-score" class="btn-secondary">Save</button>
+      </div>
+    </div>
+
+    <div class="results-actions">
+      <button id="btn-try-again" class="btn-primary">Try Again</button>
+      <button id="btn-change-mode" class="btn-secondary">Change Mode</button>
+      <button id="btn-back-home" class="btn-ghost">Back to Home</button>
+    </div>
+  </main>
+</section>
+
+<!-- ============ LEADERBOARD SCREEN ============ -->
+<section id="screen-leaderboard" class="screen">
+  <div class="bg-grid" aria-hidden="true"></div>
+  <main class="leaderboard-main">
+    <h2 class="section-title">🏆 Leaderboard</h2>
+    <div class="table-wrap">
+      <table class="leaderboard-table" id="leaderboard-table">
+        <thead>
+          <tr><th>Rank</th><th>Player</th><th>WPM</th><th>Accuracy</th><th>Score</th><th>Date</th></tr>
+        </thead>
+        <tbody id="leaderboard-body"></tbody>
+      </table>
+      <p class="empty-state" id="leaderboard-empty" hidden>No scores yet — play a round to claim the top spot.</p>
+    </div>
+    <div class="results-actions">
+      <button id="btn-clear-leaderboard" class="btn-secondary">Clear Leaderboard</button>
+      <button id="btn-leaderboard-back" class="btn-ghost">Back to Home</button>
+    </div>
+  </main>
+</section>
+
+<!-- ============ RACE HANDOFF / RESULTS SCREEN ============ -->
+<section id="screen-race" class="screen">
+  <div class="bg-grid" aria-hidden="true"></div>
+  <main class="results-main">
+
+    <div id="race-handoff">
+      <span class="mode-icon" style="font-size:36px;">🏁</span>
+      <h2 class="section-title">Player <span id="race-next-player">2</span>'s Turn</h2>
+      <p class="hero-blurb" id="race-handoff-blurb">Hand the keyboard over. Same passage, same difficulty — let's see who's faster.</p>
+      <button id="btn-race-continue" class="btn-primary">Player <span id="race-continue-label">2</span>, Start Typing</button>
+    </div>
+
+    <div id="race-final" hidden>
+      <h2 class="section-title">🏁 Race Results</h2>
+      <p class="performance-rating" id="race-winner-text">Player 1 wins!</p>
+      <div class="race-compare">
+        <div class="race-col" id="race-col-1">
+          <h3>Player 1</h3>
+          <div class="result-tile primary"><span class="result-value" id="race-p1-wpm">0</span><span class="result-label">WPM</span></div>
+          <div class="result-tile"><span class="result-value" id="race-p1-acc">0%</span><span class="result-label">Accuracy</span></div>
+          <div class="result-tile"><span class="result-value" id="race-p1-score">0</span><span class="result-label">Score</span></div>
+        </div>
+        <div class="race-vs">VS</div>
+        <div class="race-col" id="race-col-2">
+          <h3>Player 2</h3>
+          <div class="result-tile primary"><span class="result-value" id="race-p2-wpm">0</span><span class="result-label">WPM</span></div>
+          <div class="result-tile"><span class="result-value" id="race-p2-acc">0%</span><span class="result-label">Accuracy</span></div>
+          <div class="result-tile"><span class="result-value" id="race-p2-score">0</span><span class="result-label">Score</span></div>
+        </div>
+      </div>
+      <div class="results-actions">
+        <button id="btn-race-again" class="btn-primary">Race Again</button>
+        <button id="btn-race-home" class="btn-ghost">Back to Home</button>
+      </div>
+    </div>
+
+  </main>
+</section>
+
+<!-- ============ HISTORY SCREEN ============ -->
+<section id="screen-history" class="screen">
+  <div class="bg-grid" aria-hidden="true"></div>
+  <main class="leaderboard-main">
+    <h2 class="section-title">📈 Stats History</h2>
+    <div class="history-chart-wrap">
+      <svg id="history-chart" viewBox="0 0 600 200" preserveAspectRatio="none" aria-label="WPM over recent sessions">
+        <polyline id="history-chart-line" points="" fill="none"></polyline>
+      </svg>
+      <p class="empty-state" id="history-empty" hidden>No sessions yet — finish a test to start your history.</p>
+    </div>
+    <div class="table-wrap">
+      <table class="leaderboard-table" id="history-table">
+        <thead>
+          <tr><th>Date</th><th>Mode</th><th>Difficulty</th><th>WPM</th><th>Accuracy</th><th>Score</th></tr>
+        </thead>
+        <tbody id="history-body"></tbody>
+      </table>
+    </div>
+    <div class="results-actions">
+      <button id="btn-clear-history" class="btn-secondary">Clear History</button>
+      <button id="btn-history-back" class="btn-ghost">Back to Home</button>
+    </div>
+  </main>
+</section>
+
+<canvas id="confetti-canvas" aria-hidden="true"></canvas>
+
+<!-- ============ SETTINGS MODAL ============ -->
+<div class="overlay" id="overlay-settings" hidden>
+  <div class="overlay-card settings-card">
+    <h2>Settings</h2>
+    <div class="settings-list">
+      <div class="settings-row">
+        <span>Theme</span>
+        <div class="chip-group" data-group="setting-theme">
+          <button class="chip" data-value="dark">Dark</button>
+          <button class="chip" data-value="light">Light</button>
+        </div>
+      </div>
+      <div class="settings-row">
+        <span>Sound</span>
+        <div class="chip-group" data-group="setting-sound">
+          <button class="chip" data-value="on">On</button>
+          <button class="chip" data-value="off">Off</button>
+        </div>
+      </div>
+      <div class="settings-row">
+        <span>Virtual Keyboard</span>
+        <div class="chip-group" data-group="setting-keyboard">
+          <button class="chip" data-value="on">On</button>
+          <button class="chip" data-value="off">Off</button>
+        </div>
+      </div>
+      <div class="settings-row">
+        <span>Reduced Motion</span>
+        <div class="chip-group" data-group="setting-motion">
+          <button class="chip" data-value="off">Off</button>
+          <button class="chip" data-value="on">On</button>
+        </div>
+      </div>
+    </div>
+    <div class="overlay-actions">
+      <button id="btn-close-settings" class="btn-primary">Done</button>
+    </div>
+  </div>
+</div>
+
+<div class="confirm-toast" id="confirm-toast" hidden>
+  <p id="confirm-toast-text">Are you sure?</p>
+  <div class="confirm-toast-actions">
+    <button id="confirm-yes" class="btn-secondary">Yes</button>
+    <button id="confirm-no" class="btn-ghost">Cancel</button>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
